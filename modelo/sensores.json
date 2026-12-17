@@ -1,0 +1,180 @@
+{
+  "biblioteca_interior": {
+    "indooramb01": {
+      "sigua": "0033PB039",
+      "zona": "Politécnica"
+    },
+    "indooramb02": {
+      "sigua": "0033PB039",
+      "zona": "Politécnica"
+    },
+    "indooramb03": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "indooramb04": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "indooramb05": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    },
+    "indooramb06": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    },
+    "indooramb07": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    },
+    "indooramb08": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    },
+    "indooramb09": {
+      "sigua": "0033PB134",
+      "zona": "Sala 0"
+    },
+    "indooramb10": {
+      "sigua": "0033PB134",
+      "zona": "Sala 0"
+    },
+    "indooramb11": {
+      "sigua": "0033PB005",
+      "zona": "Mediateca"
+    },
+    "indooramb12": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "indooramb13": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "indooramb14": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    },
+    "indooramb15": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    }
+  },
+  "conteo_biblioteca": {
+    "indoorcount02": {
+      "sigua": "0033PB005",
+      "zona": "Mediateca"
+    },
+    "indoorcount03": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "indoorcount04": {
+      "sigua": "0033PB134",
+      "zona": "Sala 0"
+    },
+    "indoorcount05": {
+      "sigua": "0033PB039",
+      "zona": "Politécnica"
+    },
+    "indoorcount06": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    },
+    "indoorcount07": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    }
+  },
+  "wifi": {
+    "inal.33.0.132": {
+      "sigua": "0033PB005",
+      "zona": "Mediateca"
+    },
+    "inal.33.0.135": {
+      "sigua": "0033PB039",
+      "zona": "Politécnica"
+    },
+    "inal.33.0.18": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    },
+    "inal.33.0.19": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    },
+    "inal.33.0.27": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    },
+    "inal.33.0.3": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    },
+    "inal.33.0.30": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    },
+    "inal.33.0.35": {
+      "sigua": "0033PB083",
+      "zona": "Sala 24h"
+    },
+    "inal.33.0.6": {
+      "sigua": "0033PB039",
+      "zona": "Politécnica"
+    },
+    "inal.33.0.7": {
+      "sigua": "0033PB039",
+      "zona": "Politécnica"
+    },
+    "inal.33.1.11": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "inal.33.1.136": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "inal.33.1.32": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "inal.33.1.36": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "inal.33.1.40": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "inal.33.1.41": {
+      "sigua": "0033P1001",
+      "zona": "Filosofía y Letras P1"
+    },
+    "inal.33.2.131": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    },
+    "inal.33.2.133": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    },
+    "inal.33.2.137": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    },
+    "inal.33.2.25": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    },
+    "inal.33.2.26": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    },
+    "inal.33.2.28": {
+      "sigua": "0033P2001",
+      "zona": "Filosofía y Letras P2"
+    }
+  }
+}

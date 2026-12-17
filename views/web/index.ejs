@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kunna · Estimación de confort</title>
+  <style>
+    :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#17263d;background:#f6f8fb}
+    *{box-sizing:border-box}body{margin:0}header{background:#102844;color:white;padding:28px 20px}
+    header>div,main{max-width:980px;margin:auto}h1{font-size:27px;margin:0 0 7px;font-weight:650}h2{font-size:19px;margin:0 0 16px}
+    .subtitle{color:#cbd7e8;font-size:14px}main{padding:25px 18px 50px;display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+    .panel{background:white;border:1px solid #e0e5ef;border-radius:12px;padding:22px;box-shadow:0 5px 16px #17263d08}
+    .wide{grid-column:1/-1}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#42536b}
+    input,select{width:100%;border:1px solid #ccd5e2;padding:11px 12px;border-radius:7px;background:white;font-size:15px;color:#1a293d}
+    input:focus,select:focus{outline:2px solid #aecbf4;border-color:#487bc2}
+    .full{grid-column:1/-1}.muted{color:#687993;font-size:13px;line-height:1.55}
+    .movement-label{font-size:14px;font-weight:650;color:#263c59;margin-top:8px;border-top:1px solid #e7ebf1;padding-top:16px}
+    .movement-hint{margin:-7px 0 0}
+    .example-buttons{margin-top:7px}.example-buttons button{flex:1;min-width:190px}
+    .example-status{min-height:0;margin:0;color:#315b79}
+    button{border:0;border-radius:8px;padding:12px 16px;background:#1a579d;color:white;font-size:14px;font-weight:650;cursor:pointer}
+    button:disabled{opacity:.5;cursor:progress}button.secondary{color:#164d8b;background:#e8f1fb}button:hover:not(:disabled){filter:brightness(.96)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}.result{font-size:43px;letter-spacing:-1px;font-weight:750;margin:12px 0;color:#145a82}
+    .status{font-size:14px;padding:11px 13px;border-radius:7px;background:#f3f6fa;color:#41536a;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+    .error{background:#fff1f1;color:#8f2e32}.good{background:#effaf4;color:#176b44}
+    .kv{margin:8px 0;color:#556780;font-size:14px}.kv strong{color:#17263d}
+    @media(max-width:750px){main{grid-template-columns:1fr}.wide{grid-column:1}.fields{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><div>
+    <h1>Confort de las bibliotecas</h1>
+    <div class="subtitle">Universidad de Alicante · Estimación horaria mediante aprendizaje automático</div>
+  </div></header>
+  <main>
+    <section class="panel">
+      <h2>Introducir mediciones</h2>
+      <p class="muted">Las casillas vacías se envían como <strong>null</strong>. Un cero es una medición real, no un dato desconocido.</p>
+      <form id="form" class="fields">
+        <div class="full"><label for="sigua">Sala</label><select id="sigua" required>
+          <option value="0033PB039">Politécnica</option>
+          <option value="0033PB005">Mediateca</option>
+          <option value="0033PB083">Sala 24h</option>
+          <option value="0033PB134">Sala 0</option>
+          <option value="0033P1001">Filosofía y Letras P1</option>
+          <option value="0033P2001">Filosofía y Letras P2</option>
+        </select></div>
+        <div><label for="hora">Hora</label><select id="hora" required></select></div>
+        <div><label for="co2">CO₂ (ppm)</label><input id="co2" type="number" step="any" min="250" max="5000" placeholder="Desconocido"></div>
+        <div><label for="temperatura_interior">Temperatura interior (°C)</label><input id="temperatura_interior" type="number" step="any" min="0" max="50" placeholder="Desconocida"></div>
+        <div><label for="humedad_interior">Humedad interior (%)</label><input id="humedad_interior" type="number" step="any" min="0" max="100" placeholder="Desconocida"></div>
+        <div><label for="temperatura_exterior">Temperatura exterior (°C)</label><input id="temperatura_exterior" type="number" step="any" min="-30" max="60" placeholder="Desconocida"></div>
+        <div><label for="wifi_conexiones_medias_por_ap">Conexiones WiFi por AP</label><input id="wifi_conexiones_medias_por_ap" type="number" step="any" min="0" placeholder="Desconocidas"></div>
+        <div class="full movement-label">Indicadores de movimiento</div>
+        <div><label for="entradas_indice">Entradas</label><input id="entradas_indice" type="number" step="any" min="0" placeholder="Desconocidas"></div>
+        <div><label for="salidas_indice">Salidas</label><input id="salidas_indice" type="number" step="any" min="0" placeholder="Desconocidas"></div>
+        <p class="muted full movement-hint">Indicadores de sensores de paso; puedes dejarlos vacíos si no los conoces.</p>
+        <div class="full example-buttons actions">
+          <button type="button" class="secondary" id="randomBtn">Generar datos aleatorios</button>
+          <button type="button" class="secondary" id="realBtn">Cargar datos del dataset</button>
+        </div>
+        <p id="exampleStatus" class="muted full example-status" role="status" aria-live="polite"></p>
+        <div class="full"><button type="submit" id="predictBtn">Predecir índice de confort</button></div>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Resultado</h2>
+      <div id="prediction" class="result">—</div>
+      <div id="predictStatus" class="status">Introduce los valores disponibles y pulsa Predecir.</div>
+      <div class="kv">Modelo: <strong id="modelName">—</strong></div>
+      <div class="kv">MAE de validación: <strong id="mae">—</strong></div>
+    </section>
+  </main>
+  <script>
+    const $=id=>document.getElementById(id);
+    for(let i=0;i<24;i++)$('hora').add(new Option(String(i).padStart(2,'0')+':00',String(i)));
+    $('hora').value=String(new Date().getHours());
+    const nums=['co2','temperatura_interior','humedad_interior','temperatura_exterior',
+                'wifi_conexiones_medias_por_ap','entradas_indice','salidas_indice'];
+    const numberOrNull=id=>$(id).value.trim()===''?null:Number($(id).value);
+    async function request(url,method='GET',body){
+      const response=await fetch(url,{method,headers:{'content-type':'application/json'},
+        ...(body!==undefined?{body:JSON.stringify(body)}:{})});
+      const data=await response.json();
+      if(!response.ok)throw new Error(typeof data.detail==='string'?data.detail:
+                          (data.error||JSON.stringify(data.detail||data)));
+      return data;
+    }
+    function message(id,text,error=false){$(id).textContent=text;$(id).className='status'+(error?' error':'');}
+    function setFormValues(data){
+      if(data.sigua && [...$('sigua').options].some(o=>o.value===data.sigua)) $('sigua').value=data.sigua;
+      if(Number.isInteger(Number(data.hora)) && Number(data.hora)>=0 && Number(data.hora)<=23)
+        $('hora').value=String(data.hora);
+      for(const field of nums){
+        const value=data[field];
+        $(field).value=(value===null || value===undefined || value==='')?'':String(value);
+      }
+      $('prediction').textContent='—';
+      message('predictStatus','Valores preparados. Pulsa Predecir índice de confort.');
+    }
+    function randint(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+    function randdec(a,b,dec=1){return Number((a+Math.random()*(b-a)).toFixed(dec));}
+    let registroReal=null;
+    $('randomBtn').addEventListener('click',()=>{
+      registroReal=null;
+      setFormValues({
+        sigua:$('sigua').options[randint(0,$('sigua').options.length-1)].value,
+        hora:randint(0,23), co2:randint(350,1500),
+        temperatura_interior:randdec(17,32), humedad_interior:randdec(25,75),
+        temperatura_exterior:randdec(5,36),
+        wifi_conexiones_medias_por_ap:randint(0,50),
+        entradas_indice:randdec(0,25), salidas_indice:randdec(0,25)
+      });
+      $('exampleStatus').textContent='Valores aleatorios generados.';
+    });
+    $('realBtn').addEventListener('click',async()=>{
+      const btn=$('realBtn');btn.disabled=true;
+      $('exampleStatus').textContent='Buscando una observación real en MySQL…';
+      try{
+        const example=await request('/api/dataset/example');
+        registroReal=example.registro;
+        setFormValues(example.entrada);
+        $('exampleStatus').textContent=`Registro de ${registroReal.fecha} · ${registroReal.zona}. Índice registrado: ${Number(registroReal.comfort_index_real).toFixed(4)}.`;
+      }catch(err){registroReal=null;$('exampleStatus').textContent='No se pudo cargar un registro: '+err.message;}
+      finally{btn.disabled=false;}
+    });
+    // La comparación con el índice real solo es válida si no se edita el registro cargado.
+    function invalidateLoadedRecord(){
+      if(!registroReal)return;
+      registroReal=null;
+      $('exampleStatus').textContent='Has modificado el registro; ya no se mostrará como comparación real.';
+    }
+    $('form').addEventListener('input',invalidateLoadedRecord);
+    $('form').addEventListener('change',invalidateLoadedRecord);
+    $('form').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const btn=$('predictBtn');btn.disabled=true;message('predictStatus','Calculando…');
+      try{
+        const data={sigua:$('sigua').value,hora:Number($('hora').value)};
+        for(const n of nums)data[n]=numberOrNull(n);
+        if(['co2','temperatura_interior','humedad_interior'].every(n=>data[n]===null)){
+          throw new Error('Introduce al menos una medición ambiental interior.');
+        }
+        const x=await request('/api/predict','POST',data);
+        $('prediction').textContent=x.comfort_index_estimado.toFixed(4);
+        $('modelName').textContent=x.modelo+' / '+x.version;
+        $('mae').textContent=x.mae_cv_modelo.toFixed(5);
+        let desc='Predicción realizada. Variables sin dato utilizadas por el modelo: '+(x.variables_sin_dato.join(', ')||'ninguna');
+        if(registroReal){
+          const real=Number(registroReal.comfort_index_real);
+          desc+='\nÍndice registrado: '+real.toFixed(4)+' · Diferencia absoluta: '+Math.abs(real-x.comfort_index_estimado).toFixed(4);
+        }
+        message('predictStatus',desc);
+      }catch(err){message('predictStatus',err.message,true);}finally{btn.disabled=false;}
+    });
+    (async()=>{
+      try{
+        const data=await request('/api/status');
+        const m=data.modelo||{};
+        $('modelName').textContent=m.entrenado?(m.nombre+' / '+m.grupo):'Sin entrenar';
+        $('mae').textContent=m.entrenado?Number(m.mae_cv).toFixed(5):'—';
+      }catch{ $('modelName').textContent='No disponible'; }
+    })();
+  </script>
+</body>
+</html>

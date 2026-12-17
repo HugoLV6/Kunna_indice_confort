@@ -1,0 +1,13 @@
+**/.env
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+*.joblib
+!datos/modelo.joblib
+.DS_Store
+.DS_Store?
+
+.env*
+!.env.example
+!.env.getter.example

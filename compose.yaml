@@ -1,0 +1,112 @@
+name: kunna-confort
+
+x-app: &app
+  build: .
+  image: kunna-confort-app:local
+  restart: unless-stopped
+
+services:
+  mysql:
+    image: mysql:8.4
+    env_file: .env
+    environment:
+      TZ: UTC
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql.sql:/docker-entrypoint-initdb.d/mysql.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  getter:
+    <<: *app
+    env_file: .env.getter
+    environment:
+      SERVICE_ROLE: getter
+      PORT: "4001"
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      mysql: {condition: service_healthy}
+    restart: unless-stopped
+
+  preprocesador:
+    <<: *app
+    working_dir: /app/modelo
+    environment: &env_python
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      SERVICE_ROLE: preprocessor
+      MODEL_PATH: /app/datos/modelo.joblib
+      IMPORT_DIR: /app/datos/import
+    volumes: &vol_python
+      - ./datos:/app/datos
+    command: ["node", "/app/server.js"]
+    depends_on:
+      mysql: {condition: service_healthy}
+    restart: unless-stopped
+
+  entrenador: 
+    <<: *app
+    working_dir: /app/modelo
+    environment:
+      <<: *env_python
+      SERVICE_ROLE: trainer
+    volumes: *vol_python
+    command: ["node", "/app/server.js"]
+    depends_on:
+      mysql: {condition: service_healthy}
+    restart: unless-stopped
+
+  predictor:
+    <<: *app
+    working_dir: /app/modelo
+    environment:
+      <<: *env_python
+      SERVICE_ROLE: predictor
+    volumes: *vol_python
+    command: ["node", "/app/server.js"]
+    depends_on:
+      mysql: {condition: service_healthy}
+    restart: unless-stopped
+
+  orquestador:
+    <<: *app
+    command: ["node", "/app/server.js"]
+    environment:
+      SERVICE_ROLE: orchestrator
+      PORT: "3001"
+      GETTER_URL: http://getter:4001
+      PREPROCESSOR_URL: http://preprocesador:8000
+      TRAINER_URL: http://entrenador:8000
+      PREDICTOR_URL: http://predictor:8000
+      AUTO_UPDATE: ${AUTO_UPDATE:-true}
+      UPDATE_EVERY_MINUTES: ${UPDATE_EVERY_MINUTES:-60}
+      AUTO_TRAIN: ${AUTO_TRAIN:-false}
+      TRAIN_EVERY_HOURS: ${TRAIN_EVERY_HOURS:-168}
+    depends_on: [getter,preprocesador,entrenador,predictor]
+    restart: unless-stopped
+
+  web:
+    <<: *app
+    command: ["node", "/app/server.js"]
+    environment:
+      SERVICE_ROLE: web
+      PORT: "3000"
+      ORCHESTRATOR_URL: http://orquestador:3001
+      PREDICTOR_URL: http://predictor:8000
+      GETTER_URL: http://getter:4001
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on: [orquestador]
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

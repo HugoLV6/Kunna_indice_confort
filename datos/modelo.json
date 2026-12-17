@@ -1,0 +1,79 @@
+{
+  "version": "20261215T174751Z",
+  "nombre": "HistGradientBoosting",
+  "grupo": "ambiental",
+  "columnas": [
+    "co2",
+    "temperatura_interior",
+    "humedad_interior",
+    "zona",
+    "hora"
+  ],
+  "mae_cv": 0.02977263396084849,
+  "rmse_cv": 0.04169136706866734,
+  "test_pre_reentrenamiento": {
+    "mae": 0.011161020637347556,
+    "rmse": 0.015145799054331326,
+    "r2": 0.8525520584608453
+  },
+  "filas": 38707,
+  "dias": 281,
+  "comparacion": [
+    {
+      "grupo": "ambiental",
+      "parametros": 1,
+      "mae_cv": 0.02977263396084849,
+      "rmse_cv": 0.04169136706866734,
+      "num_variables": 5
+    },
+    {
+      "grupo": "ambiental_exterior",
+      "parametros": 1,
+      "mae_cv": 0.03001262107205967,
+      "rmse_cv": 0.041899786655511514,
+      "num_variables": 6
+    },
+    {
+      "grupo": "ambiental",
+      "parametros": 0,
+      "mae_cv": 0.030195027231552603,
+      "rmse_cv": 0.041869678231656764,
+      "num_variables": 5
+    },
+    {
+      "grupo": "ambiental_exterior",
+      "parametros": 0,
+      "mae_cv": 0.030231507825590403,
+      "rmse_cv": 0.04192750571290217,
+      "num_variables": 6
+    },
+    {
+      "grupo": "ambiental_movimiento",
+      "parametros": 1,
+      "mae_cv": 0.031264137433847004,
+      "rmse_cv": 0.04335643997833437,
+      "num_variables": 8
+    },
+    {
+      "grupo": "ambiental_wifi_movimiento",
+      "parametros": 1,
+      "mae_cv": 0.03143297124651352,
+      "rmse_cv": 0.043690818433852405,
+      "num_variables": 10
+    },
+    {
+      "grupo": "ambiental_movimiento",
+      "parametros": 0,
+      "mae_cv": 0.03183209979470496,
+      "rmse_cv": 0.043982188926750175,
+      "num_variables": 8
+    },
+    {
+      "grupo": "ambiental_wifi_movimiento",
+      "parametros": 0,
+      "mae_cv": 0.03192727732181053,
+      "rmse_cv": 0.04410429804838104,
+      "num_variables": 10
+    }
+  ]
+}

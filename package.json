@@ -1,0 +1,21 @@
+{
+  "name": "kunna-confort",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estimación del confort de la biblioteca de la UA",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "5.3.0",
+    "ejs": "^3.1.10",
+    "mysql2": "^3.12.0"
+  }
+}
